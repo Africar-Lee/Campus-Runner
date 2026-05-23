@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Campus Runner</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/game.js" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="title-panel">
+        <div>
+          <h1>Campus Runner</h1>
+          <p>A pixel-art campus survival game.</p>
+        </div>
+        <div class="stats-panel" aria-live="polite">
+          <span><strong>HP</strong>: <span id="hpDisplay">3 / 3</span></span>
+          <span><strong>Score</strong>: <span id="scoreDisplay">0</span></span>
+          <span><strong>Speed</strong>: <span id="speedDisplay">2.2</span></span>
+        </div>
+      </header>
+
+      <section class="canvas-panel" aria-label="Campus Runner game">
+        <canvas id="gameCanvas" width="320" height="180"></canvas>
+      </section>
+
+      <section id="scoreFormPanel" class="score-form-panel hidden" aria-label="Score submission">
+        <form id="scoreForm">
+          <label for="playerName">Enter your name</label>
+          <div class="form-row">
+            <input id="playerName" name="playerName" type="text" maxlength="20" autocomplete="off">
+            <button id="submitScoreButton" type="submit">Submit Score</button>
+          </div>
+          <p id="submitMessage" class="submit-message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="info-grid">
+        <article class="info-panel">
+          <h2>Controls</h2>
+          <ul>
+            <li>Enter: Start / Restart</li>
+            <li>W / Space: Jump</li>
+            <li>S / ArrowDown: Crouch</li>
+            <li>P: Pause</li>
+          </ul>
+        </article>
+
+        <article class="info-panel">
+          <h2>Leaderboard</h2>
+          <ol id="leaderboardList" class="leaderboard-list">
+            <li>Loading scores...</li>
+          </ol>
+          <p id="statsDisplay" class="stats-note">Games: 0 | Best: 0 | Average: 0</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
